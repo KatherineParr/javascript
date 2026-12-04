@@ -126,6 +126,7 @@ btnBuscarPost.addEventListener('click', async() => {
 const liUsers = document.getElementById('user-list')
 //asi se declara una variable vacia
 let users
+
 async function loadUsers(){
   users = await obtenerAllUsuarios()
   users.array.forEach(user => {
@@ -138,4 +139,76 @@ async function loadUsers(){
 
 
 //clickear sobre un usuario para ver info
+
+
+//obtener todos los posts un usuario
+async function getUserPosts(idUser) {
+    try {
+    const url = API_URL + 'users/' + idUser + "/posts";
+    const respuesta = await fetch(url);
+
+    // 1. Verificamos explícitamente si el estado HTTP fue exitoso (200-299)
+    if (!respuesta.ok) {
+      if (respuesta.status === 404) {
+        throw new Error(`404: El post con ID ${id} no existe`);
+      }
+      if (respuesta.status === 500) {
+        throw new Error("500: Error interno en el servidor remoto");
+      }
+      throw new Error(`Error HTTP inesperado: ${respuesta.status}`);
+    }
+
+    // 2. .json() también es asíncrono y devuelve una promesa, por lo que lleva await
+    const userPosts = await respuesta.json();
+    return userPosts
+
+  } catch (error) {
+    // Captura tanto caídas de red como los errores lanzados en el if (!respuesta.ok)
+    console.error("Fallo al obtener los articulos:", error.message);
+    return {name: "Error al cargar los articulos: " + error.message}
+  }  
+}
+
+
+const listPosts = document.getElementById('post-list')
+
+//crear los <> dentro del div y rellenarlos pero sin mandar todos los posts, solo uno
+//en optras palabras, crea el post con sus respectivos secciones
+function renderPost(post) {
+  const h2 = document.createElement('h2')
+  const article = document.createElement('article')
+  const p = document.createElement('p')
+
+
+  //crear elementos
+  h2.textContent = post.title
+  p.textContent = post.body
+  article.append(h2, p)
+  return article
+}
+
+//y ahora si leer los posts y añadirlos al hrtmkl
+function showPosts(posts){
+  listPosts.innerHTML = ""
+  posts.forEach(post => {
+    listPosts.appendChild(renderPost(post))
+  })
+}
+
+//hacer click en la lista, salten los posts
+listaUsers.addEventListener('click', async (evento) => {
+  //para que si pinchamos fuera obtener el identi 
+  if(evento.target.tagName == "LI"){
+    //esto es para que si va lento
+    listPosts.innerHTML = "Cargando articulos..."
+
+    console.log(evento.target, evento.target.dataset.id)
+    const posts = await getUserPosts(evento.target.dataset.id)
+    showPosts(posts)
+  }
+})
+
 loadUsers()
+
+
+//ENFASIS EN APRENDER SABER ACCEXDER A LOS DATOS
