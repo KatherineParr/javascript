@@ -1,0 +1,2185 @@
+Esta es la organización que utilizaremos:
+
+- Fase 1: 31 ejercicios independientes, desglosados para aprender las herramientas.
+- Fase 2: 9 ejercicios combinados, con aplicaciones funcionales.
+- Fase 3: 23 retos de adaptación y 3 simulacros, basados en tus exámenes.
+
+En total, tendrás un recorrido de 66 ejercicios y retos, desde los fundamentos hasta los simulacros.
+
+# **Organización de archivos**
+
+Crea una única carpeta principal:
+
+```
+desarrollo_cliente/
+```
+
+Dentro, utiliza estas carpetas:
+
+```
+desarrollo_cliente/
+│
+├── fase1_independientes/
+│   ├── 01_variables/
+│   ├── 02_condicionales/
+│   ├── 03_funciones/
+│   ├── 04_bucles/
+│   ├── 05_arrays/
+│   ├── 06_objetos/
+│   ├── 07_dom/
+│   ├── 08_eventos/
+│   ├── 09_validacion/
+│   ├── 10_almacenamiento/
+│   └── 11_poo/
+│
+├── fase2_combinados/
+│   ├── 12_datos/
+│   ├── 13_dom_eventos/
+│   ├── 14_formularios/
+│   ├── 15_persistencia/
+│   ├── 16_clases_dom/
+│   └── 17_poo_persistencia/
+│
+└── fase3_examen/
+    ├── 18_gastos/
+    ├── 19_envios/
+    └── 20_simulacros/
+```
+
+En los ejercicios de JavaScript puro, utiliza `console.log()` y no necesitas HTML. Cuando lleguemos al DOM, crearemos los archivos HTML y JS correspondientes.
+
+# **FASE 1. Ejercicios independientes**
+
+## **BLOQUE 1. Variables, tipos y operaciones**
+
+**Objetivo:** trabajar con variables, entender cómo cambian sus valores y aprender a realizar operaciones con ellos.
+
+### **Ejercicio 1. Declaración y asignación de variables**
+
+Crea un archivo `ejercicio01.js`.
+
+Vas a representar la información de un producto de una tienda.
+
+Declara las siguientes variables:
+
+- `nombre`: `"Teclado mecánico"`.
+- `precio`: `45.90`.
+- `cantidad`: `12`.
+- `disponible`: `true`.
+
+Realiza estas tareas en orden:
+
+1. Declara las cuatro variables utilizando `let` o `const` según corresponda.
+2. Muestra cada variable mediante `console.log()`.
+3. Muestra el tipo de cada variable utilizando `typeof`.
+4. Crea una variable llamada `precioTotal` que almacene el resultado de multiplicar el precio por la cantidad.
+5. Muestra el resultado de `precioTotal`.
+6. Crea una variable llamada `descripcion` que contenga el nombre del producto y su precio mediante una plantilla literal.
+
+**Aclaraciones:**
+
+- Una variable almacena un valor al que puedes acceder posteriormente utilizando su nombre.
+- `typeof` permite consultar el tipo de un valor.
+- Una plantilla literal utiliza acentos graves y permite insertar variables con `${}`.
+- No necesitas crear funciones todavía.
+
+### **Ejercicio 2. Reasignación de variables**
+
+Utiliza los datos del ejercicio anterior.
+
+Ahora vas a simular cambios en el inventario.
+
+1. Inicializa `cantidad` con 12.
+2. Añade 5 unidades al inventario.
+3. Muestra la cantidad actualizada.
+4. Vende 3 unidades y vuelve a actualizar la variable.
+5. Muestra la cantidad después de la venta.
+6. Cambia el precio del producto de 45.90 a 39.90.
+7. Calcula el valor actual del inventario.
+8. Muestra todos los datos finales.
+
+**Condiciones:**
+
+- Debes modificar las variables existentes, no crear una variable diferente para cada cambio.
+- Utiliza operadores de asignación como `+=`, `-=` y `=`.
+- Comprueba qué sucede si utilizas `const` en una variable que después necesitas reasignar.
+
+**Aclaración importante:** `cantidad += 5` es una forma abreviada de sumar 5 al valor actual y volver a guardar el resultado en esa misma variable.
+
+### **Ejercicio 3. Operaciones y precedencia**
+
+Crea un archivo con estos datos:
+
+- Precio de un producto: 80 €.
+- Cantidad comprada: 3.
+- Descuento: 15 %.
+- IVA: 21 %.
+
+Calcula, por separado:
+
+1. El precio sin descuentos.
+2. El importe del descuento.
+3. El precio después de aplicar el descuento.
+4. El importe del IVA.
+5. El precio final de la compra.
+
+Muestra cada resultado por separado.
+
+**Aclaraciones:**
+
+- Para calcular un porcentaje, puedes dividirlo entre 100.
+- No confundas el porcentaje de descuento con el importe que se descuenta.
+- Utiliza paréntesis para dejar clara la prioridad de las operaciones.
+- No redondees los cálculos intermedios.
+
+### **Ejercicio 4. Conversión de tipos**
+
+Crea estas variables:
+
+```
+let valor1 = "25";
+let valor2 = "10.5";
+let valor3 = "";
+let valor4 = null;
+let valor5 = "hola";
+let valor6 = false;
+```
+
+Para cada una:
+
+1. Muestra el valor original.
+2. Convierte el valor a número con `Number()`.
+3. Muestra el resultado.
+4. Consulta su tipo con `typeof`.
+5. Convierte el valor original a texto con `String()`.
+6. Convierte el valor original a booleano con `Boolean()`.
+
+Después realiza estas comprobaciones:
+
+- ¿Qué resultado obtienes al convertir una cadena vacía a número?
+- ¿Qué resultado obtienes al convertir `"hola"`?
+- ¿Qué diferencia hay entre convertir `null` y `false` a número?
+- ¿Por qué una cadena vacía se convierte en `false`?
+
+No cambies los valores originales: crea variables nuevas para almacenar las conversiones.
+
+### **Ejercicio 5. Valores Truthy y Falsy**
+
+Crea un array con estos valores:
+
+```
+let valores = [
+    0,
+    1,
+    "",
+    "hola",
+    null,
+    undefined,
+    false,
+    true,
+    NaN,
+    [],
+    {}
+];
+```
+
+Realiza las siguientes tareas:
+
+1. Recorre el array utilizando un bucle.
+2. Muestra cada valor.
+3. Muestra el resultado de `Boolean()` para cada uno.
+4. Cuenta cuántos valores son Truthy.
+5. Cuenta cuántos valores son Falsy.
+
+Después, crea una variable `nombreUsuario` inicialmente vacía.
+
+Utiliza un condicional para mostrar `"Usuario no identificado"` cuando no tenga un valor válido y el nombre cuando sí lo tenga.
+
+**Aclaración:** los arrays vacíos y los objetos vacíos son Truthy en JavaScript. No confundas que algo esté vacío con que sea Falsy.
+
+### **Ejercicio 6. Conversión de bases numéricas**
+
+Trabaja con los siguientes números:
+
+```
+let binario = "1010";
+let octal = "17";
+let hexadecimal = "FF";
+let decimal = 255;
+```
+
+Realiza estas conversiones:
+
+1. Convierte el binario a decimal.
+2. Convierte el octal a decimal.
+3. Convierte el hexadecimal a decimal.
+4. Convierte el decimal a binario.
+5. Convierte el decimal a hexadecimal.
+6. Muestra todos los resultados.
+
+**Aclaraciones:**
+
+- `parseInt(valor, base)` recibe el número y la base en la que está expresado.
+- `toString(base)` transforma un número a la base indicada.
+- No confundas el número decimal 10 con el texto binario `"10"`.
+
+## **BLOQUE 2. Condicionales y lógica**
+
+### **Ejercicio 7. Clasificador de edades**
+
+Crea una variable `edad` con valor 17.
+
+Programa una estructura condicional que clasifique a la persona:
+
+- Menor de 13: niño.
+- Desde 13 hasta 17: adolescente.
+- Desde 18 hasta 64: adulto.
+- Desde 65: persona mayor.
+
+Después cambia la edad y comprueba los cuatro casos.
+
+**Condiciones:**
+
+- Utiliza `if`, `else if` y `else`.
+- Cada intervalo debe incluir correctamente sus límites.
+- No escribas cuatro `if` independientes.
+
+### **Ejercicio 8. Calculadora de descuentos**
+
+Una tienda aplica descuentos según el importe de compra:
+
+- Menos de 50 €: sin descuento.
+- Desde 50 € hasta 99.99 €: 5 %.
+- Desde 100 € hasta 199.99 €: 10 %.
+- 200 € o más: 15 %.
+
+Crea una variable `importeCompra`.
+
+Tu programa debe:
+
+1. Comprobar en qué intervalo se encuentra.
+2. Determinar el porcentaje de descuento.
+3. Calcular cuánto dinero se descuenta.
+4. Calcular el precio final.
+5. Mostrar el importe original, descuento y total.
+
+Prueba los importes 35, 75, 150 y 250.
+
+### **Ejercicio 9. Acceso a una actividad**
+
+Declara:
+
+```
+let edad = 20;
+let tieneEntrada = true;
+let actividadDisponible = true;
+```
+
+Para acceder deben cumplirse estas tres condiciones:
+
+- Tener al menos 18 años.
+- Tener entrada.
+- Que la actividad esté disponible.
+
+Programa las comprobaciones para mostrar:
+
+- Acceso permitido cuando se cumplen las tres.
+- Un mensaje específico cuando falla cada condición.
+
+Utiliza `&&`, `||` y `!` donde corresponda.
+
+### **Ejercicio 10. Operador ternario y valores por defecto**
+
+Crea estas variables:
+
+```
+let nombre = "";
+let puntos = 75;
+let premium = false;
+```
+
+Realiza lo siguiente:
+
+1. Guarda en `nombreMostrar` el nombre si existe o `"Invitado"` si está vacío.
+2. Guarda en `resultado` el texto `"Aprobado"` si los puntos son al menos 50 y `"Suspenso"` en caso contrario.
+3. Guarda en `tipoUsuario` el texto `"Premium"` o `"Estándar"` dependiendo del booleano.
+
+Primero resuelve cada caso con `if/else`. Después repite los tres utilizando el operador ternario.
+
+## **BLOQUE 3. Funciones**
+
+### **Ejercicio 11. Funciones de operaciones matemáticas**
+
+Crea cuatro funciones:
+
+- `sumar(a, b)`.
+- `restar(a, b)`.
+- `multiplicar(a, b)`.
+- `dividir(a, b)`.
+
+Cada función debe recibir dos números y devolver el resultado mediante `return`.
+
+Después:
+
+1. Llama a cada función con valores diferentes.
+2. Guarda el resultado de cada llamada en una variable.
+3. Muestra los resultados.
+4. Utiliza el resultado de una función dentro de otra operación.
+
+Para `dividir()`, comprueba si el segundo parámetro es cero. En ese caso, devuelve un mensaje indicando que no se puede dividir.
+
+### **Ejercicio 12. Diferencia entre return y console.log**
+
+Crea dos funciones:
+
+- `mostrarPrecio(precio)`, que muestre el precio mediante `console.log()`.
+- `devolverPrecio(precio)`, que devuelva el precio mediante `return`.
+
+Llama a ambas con el valor 35.
+
+Después:
+
+1. Guarda cada llamada en una variable.
+2. Muestra las variables.
+3. Intenta sumar 10 a cada resultado.
+4. Observa qué sucede.
+
+**Aclaración:** una función que imprime algo por consola no necesariamente devuelve ese dato. Si no tiene un `return` explícito, devuelve `undefined`.
+
+### **Ejercicio 13. Funciones que utilizan otras funciones**
+
+Crea estas funciones:
+
+- `calcularSubtotal(precio, cantidad)`.
+- `calcularDescuento(subtotal, porcentaje)`.
+- `calcularTotal(subtotal, descuento)`.
+
+Después crea una función `calcularCompra(precio, cantidad, porcentajeDescuento)`.
+
+Esta última debe utilizar las otras tres funciones para obtener:
+
+- Subtotal.
+- Descuento.
+- Total final.
+
+Muestra los tres resultados.
+
+**Condición:** no repitas dentro de `calcularCompra()` las operaciones que ya realizan las otras funciones. Utiliza sus retornos.
+
+### **Ejercicio 14. Funciones flecha**
+
+Crea las siguientes funciones utilizando sintaxis de flecha:
+
+- Una que duplique un número.
+- Una que compruebe si un número es par.
+- Una que calcule el área de un rectángulo.
+- Una que reciba un nombre y devuelva un saludo.
+
+Después:
+
+1. Escribe las versiones con cuerpo entre llaves y `return`.
+2. Escribe las versiones con retorno implícito cuando sea posible.
+3. Comprueba los resultados.
+
+## **BLOQUE 4. Bucles y acumuladores**
+
+Bloque prioritario
+
+Aquí no basta con copiar la estructura de un `for`. Cada ejercicio tiene una finalidad diferente.
+
+### **Ejercicio 15. Recorrer números con for**
+
+Crea un bucle que muestre los números del 1 al 20.
+
+Después modifica el bucle para:
+
+1. Mostrar solamente los números pares.
+2. Mostrar solamente los impares.
+3. Mostrar los números del 20 al 1.
+4. Mostrar los múltiplos de 5 entre 1 y 100.
+
+**Aclaraciones:**
+
+- La variable del `for` controla la iteración.
+- La condición determina cuándo termina.
+- La actualización modifica el contador.
+- Utiliza el operador `%` para comprobar los restos de las divisiones.
+
+### **Ejercicio 16. Acumulador de una suma**
+
+Crea:
+
+```
+let total = 0;
+```
+
+Utiliza un bucle para sumar todos los números del 1 al 10.
+
+Pasos:
+
+1. Inicializa el acumulador antes del bucle.
+2. Recorre los números del 1 al 10.
+3. Añade cada número a `total`.
+4. Muestra el resultado cuando el bucle termine.
+
+Después repite el ejercicio sumando solamente los números pares.
+
+**Aclaración:** el acumulador conserva el resultado anterior. No debes reiniciarlo dentro del bucle.
+
+### **Ejercicio 17. Contadores y acumuladores con arrays**
+
+Utiliza:
+
+```
+let notas = [4, 7, 9, 3, 6, 8, 5, 2];
+```
+
+Debes obtener:
+
+1. La suma de todas las notas.
+2. La cantidad de notas.
+3. La media.
+4. Cuántas notas son iguales o superiores a 5.
+5. Cuántas son inferiores a 5.
+
+Utiliza dos variables diferentes para contar aprobados y suspensos.
+
+No utilices `filter()` ni `reduce()` todavía.
+
+### **Ejercicio 18. Encontrar el mayor y el menor**
+
+Utiliza:
+
+```
+let temperaturas = [18, 22, 15, 29, 13, 25, 20];
+```
+
+Recorre el array para encontrar:
+
+- La temperatura máxima.
+- La temperatura mínima.
+
+**Aclaración importante:**
+
+No puedes empezar el mayor y el menor con cero, porque el array podría contener únicamente números negativos.
+
+Inicializa ambas variables utilizando el primer elemento del array y empieza el recorrido desde la siguiente posición.
+
+### **Ejercicio 19. Bucles while y for...of**
+
+Utiliza este array:
+
+```
+let productos = ["Teclado", "Ratón", "Monitor", "Webcam"];
+```
+
+Realiza tres versiones:
+
+1. Recorre el array con `for`.
+2. Recorre el array con `for...of`.
+3. Recorre el array con `while`.
+
+En las tres versiones debes mostrar el nombre de cada producto.
+
+Después compara cómo accedes a los elementos y cómo controlas el final del recorrido.
+
+## **BLOQUE 5. Arrays y métodos**
+
+### **Ejercicio 20. Operaciones básicas con arrays**
+
+Crea:
+
+```
+let tareas = ["Estudiar", "Comprar", "Limpiar"];
+```
+
+Realiza las siguientes operaciones en orden:
+
+1. Muestra el array.
+2. Añade `"Programar"` al final.
+3. Añade `"Desayunar"` al principio.
+4. Elimina el último elemento.
+5. Elimina el primer elemento.
+6. Modifica `"Comprar"` por `"Hacer la compra"`.
+7. Consulta cuántos elementos tiene el array.
+8. Comprueba si existe `"Estudiar"`.
+
+Utiliza `push()`, `unshift()`, `pop()`, `shift()`, el acceso por índice y `includes()`.
+
+### **Ejercicio 21. filter()**
+
+Utiliza:
+
+```
+let numeros = [4, 12, 7, 20, 3, 15, 8, 30];
+```
+
+Crea programas independientes para obtener:
+
+- Los números mayores que 10.
+- Los números pares.
+- Los números entre 5 y 20.
+- Los números que sean múltiplos de 3.
+
+En cada caso guarda el resultado de `filter()` en una variable diferente y muestra el array original y el nuevo.
+
+**Aclaración:** `filter()` devuelve un nuevo array con los elementos que cumplen la condición.
+
+### **Ejercicio 22. map() y forEach()**
+
+Utiliza:
+
+```
+let precios = [10, 20, 30, 40, 50];
+```
+
+Con `map()`:
+
+1. Obtén un array con los precios duplicados.
+2. Obtén un array con los precios incrementados un 21 %.
+3. Obtén un array con los precios convertidos a texto.
+
+Con `forEach()`:
+
+1. Muestra todos los precios.
+2. Muestra cada precio con un mensaje.
+3. Calcula una suma utilizando una variable externa.
+
+Compara los resultados de ambos métodos.
+
+### **Ejercicio 23. every() y some()**
+
+Utiliza:
+
+```
+let edades = [19, 22, 17, 30, 25];
+```
+
+Comprueba:
+
+1. Si todas las personas son mayores de edad.
+2. Si alguna persona es menor de edad.
+3. Si todas tienen al menos 16 años.
+4. Si alguna tiene más de 25 años.
+
+Guarda cada resultado en una variable y muestra su valor.
+
+### **Ejercicio 24. reduce()**
+
+Utiliza:
+
+```
+let importes = [15, 25, 40, 10, 30];
+```
+
+Realiza las siguientes operaciones:
+
+1. Calcula la suma de todos los importes.
+2. Calcula el producto de todos los números.
+3. Cuenta cuántos elementos hay en el array utilizando un acumulador.
+4. Calcula la media utilizando la suma obtenida y la cantidad de elementos.
+
+**Aclaración:** en `reduce()`, el acumulador guarda el resultado que se va construyendo durante las iteraciones. Practica identificando qué representan el acumulador y el elemento actual.
+
+### **Ejercicio 25. Encadenamiento de métodos**
+
+Utiliza:
+
+```
+let productos = [
+    { nombre: "Teclado", precio: 25, stock: 10 },
+    { nombre: "Ratón", precio: 15, stock: 0 },
+    { nombre: "Monitor", precio: 150, stock: 5 },
+    { nombre: "Auriculares", precio: 40, stock: 8 },
+    { nombre: "Webcam", precio: 60, stock: 0 }
+];
+```
+
+Realiza estas operaciones:
+
+1. Obtén los productos que tengan stock.
+2. De esos productos, obtén solamente los que cuesten más de 30 €.
+3. Del resultado anterior, obtén únicamente los nombres.
+4. Calcula el valor total del inventario.
+5. Calcula el precio medio de los productos disponibles.
+
+Utiliza `filter()`, `map()` y `reduce()`.
+
+Primero haz cada operación por separado. Después encadena los métodos cuando comprendas qué devuelve cada uno.
+
+## **BLOQUE 6. Objetos literales y arrays de objetos**
+
+### **Ejercicio 26. Crear y modificar objetos**
+
+Crea un objeto llamado `alumno` con:
+
+- `nombre`: `"Laura"`.
+- `edad`: 22.
+- `curso`: `"DAW"`.
+- `nota`: 7.5.
+
+Realiza estas tareas:
+
+1. Muestra el nombre.
+2. Muestra la nota.
+3. Cambia la edad a 23.
+4. Añade una propiedad `aprobado` con valor `true`.
+5. Modifica la nota a 8.
+6. Elimina la propiedad `curso`.
+7. Muestra el objeto final.
+
+Después crea otro objeto utilizando una estructura similar.
+
+### **Ejercicio 27. Arrays de objetos**
+
+Utiliza:
+
+```
+let empleados = [
+    { nombre: "Ana", departamento: "Ventas", salario: 1500 },
+    { nombre: "Luis", departamento: "IT", salario: 1900 },
+    { nombre: "Marta", departamento: "IT", salario: 2100 },
+    { nombre: "Pedro", departamento: "Ventas", salario: 1600 }
+];
+```
+
+Realiza:
+
+1. Mostrar los datos de todos los empleados.
+2. Obtener los empleados del departamento IT.
+3. Obtener los nombres de todos los empleados.
+4. Calcular el salario total.
+5. Calcular el salario medio.
+6. Encontrar al empleado con mayor salario.
+
+### **Ejercicio 28. Buscar, modificar y eliminar objetos**
+
+Utiliza el array anterior.
+
+Realiza estas operaciones:
+
+1. Busca al empleado llamado `"Marta"` utilizando `find()`.
+2. Muestra el objeto encontrado.
+3. Modifica su salario a 2300.
+4. Busca al empleado con salario de 1500.
+5. Elimina al empleado llamado `"Pedro"` utilizando `filter()`.
+6. Muestra el array actualizado.
+
+**Aclaración:** `find()` devuelve el primer elemento que cumple la condición. `filter()` devuelve un array con todos los elementos que la cumplen.
+
+## **BLOQUE 7. DOM**
+
+En este bloque crearás dos archivos por ejercicio: `index.html` y `script.js`.
+
+### **Ejercicio 29. Selección de elementos**
+
+Crea un HTML con:
+
+- Un título con id `titulo`.
+- Tres párrafos con clase `descripcion`.
+- Una lista con cuatro elementos `li`.
+- Un botón con id `btnCambiar`.
+
+Desde JavaScript:
+
+1. Selecciona el título con `getElementById()`.
+2. Selecciona el primer párrafo con `querySelector()`.
+3. Selecciona todos los párrafos con `querySelectorAll()`.
+4. Selecciona todos los elementos `li`.
+5. Muestra cada selección en consola.
+6. Recorre la `NodeList` de párrafos y muestra el texto de cada uno.
+
+### **Ejercicio 30. Modificar contenido y clases**
+
+Crea cuatro tarjetas de productos en HTML.
+
+Cada tarjeta tendrá:
+
+- Un título.
+- Un precio.
+- Una clase `producto`.
+
+Añade botones para:
+
+1. Cambiar el título de la primera tarjeta.
+2. Cambiar el precio de la segunda.
+3. Añadir la clase `seleccionado` a la tercera.
+4. Quitar esa clase.
+5. Alternar la clase en todas las tarjetas.
+
+Utiliza `textContent` y `classList`.
+
+### **Ejercicio 31. Crear, eliminar e insertar elementos**
+
+Crea una lista de animales con estos elementos iniciales:
+
+- León.
+- Elefante.
+- Tigre.
+
+Añade tres botones:
+
+- «Añadir animal»: crea un nuevo `li` con el texto `"Serpiente"`.
+- «Eliminar último»: elimina el último `li`.
+- «Mover serpiente»: coloca la serpiente antes del león utilizando `insertBefore()`.
+
+Después añade un botón para eliminar todo el contenido de la lista.
+
+**Aclaración:** para insertar antes de otro elemento necesitas localizar el elemento padre y el elemento que servirá de referencia.
+
+## **BLOQUE 8. Eventos**
+
+### **Ejercicio 32. Contador interactivo**
+
+Crea un HTML con:
+
+- Un `span` con id `contador`, inicialmente en 0.
+- Un botón `btnSumar`.
+- Un botón `btnRestar`.
+- Un botón `btnReiniciar`.
+
+Desde JavaScript:
+
+1. Crea una variable que almacene el contador.
+2. Añade un listener de clic a cada botón.
+3. Al pulsar sumar, incrementa la variable.
+4. Al pulsar restar, decrementa la variable.
+5. Al pulsar reiniciar, asigna 0.
+6. Actualiza el contenido del `span` después de cada operación.
+
+**Importante:** el valor se almacena en JavaScript. El DOM solamente muestra el resultado.
+
+### **Ejercicio 33. target y currentTarget**
+
+Crea un contenedor con tres botones:
+
+- Comprar.
+- Cancelar.
+- Modificar.
+
+Añade un único listener al contenedor.
+
+Cuando pulses un botón:
+
+1. Muestra el texto del elemento pulsado.
+2. Muestra el elemento que tiene asociado el listener.
+3. Compara `event.target` y `event.currentTarget`.
+
+Después añade un `span` dentro de uno de los botones y repite la prueba haciendo clic sobre el texto interior.
+
+### **Ejercicio 34. Delegación de eventos**
+
+Crea una lista HTML con tres productos.
+
+Cada elemento tendrá:
+
+- El nombre del producto.
+- Un botón «Eliminar».
+
+Añade un único listener al `ul`.
+
+Cuando se pulse un botón:
+
+1. Comprueba que el elemento pulsado es un botón.
+2. Localiza el `li` correspondiente.
+3. Elimina ese `li`.
+
+Después crea un botón que añada nuevos productos dinámicamente.
+
+Comprueba que los botones nuevos también permiten eliminar su producto sin añadir nuevos listeners.
+
+## **BLOQUE 9. Formularios y validación**
+
+### **Ejercicio 35. Formulario de registro**
+
+Crea un formulario con estos campos:
+
+- Nombre: obligatorio, entre 3 y 30 caracteres.
+- Correo: obligatorio, formato email.
+- Edad: obligatoria, entre 16 y 100.
+- Contraseña: obligatoria, mínimo 8 caracteres.
+
+Configura los atributos HTML5 correspondientes.
+
+Añade estilos para que:
+
+- Los campos inválidos tengan borde rojo.
+- Los campos válidos tengan borde verde.
+
+Prueba el formulario introduciendo datos incorrectos y correctos.
+
+### **Ejercicio 36. Expresiones regulares**
+
+Crea un formulario con:
+
+- Nombre de usuario.
+- Código postal.
+- Contraseña.
+
+Configura estas reglas:
+
+- Usuario: entre 5 y 12 caracteres, solamente letras y números.
+- Código postal: exactamente 5 dígitos.
+- Contraseña: al menos 8 caracteres, una mayúscula, una minúscula y un número.
+
+Utiliza `pattern` en HTML.
+
+Después crea un archivo JavaScript y comprueba los mismos valores utilizando `RegExp.test()`.
+
+**Aclaración:** `pattern` y `test()` no se comportan exactamente igual respecto a las anclas. Comprueba qué sucede cuando el texto contiene caracteres adicionales al principio o al final.
+
+### **Ejercicio 37. Confirmación de contraseña**
+
+Crea un formulario con:
+
+- Contraseña.
+- Repetir contraseña.
+
+Al enviar:
+
+1. Evita el envío tradicional mediante `preventDefault()`.
+2. Obtén los valores de ambos campos.
+3. Comprueba si coinciden.
+4. Si no coinciden, utiliza `setCustomValidity()` en el segundo campo.
+5. Muestra el error mediante `reportValidity()`.
+6. Si coinciden, limpia el error personalizado.
+
+Prueba también a corregir una contraseña que anteriormente era incorrecta.
+
+### **Ejercicio 38. Campos condicionales**
+
+Crea un formulario de envío con:
+
+- Nombre.
+- Dirección.
+- Una casilla llamada `envioInternacional`.
+- Un campo `paisDestino`.
+
+El campo de país:
+
+- Estará oculto inicialmente.
+- Aparecerá cuando se marque la casilla.
+- Será obligatorio cuando esté visible.
+- Dejará de ser obligatorio cuando se desmarque.
+
+Utiliza `checked`, `change`, `required` y `classList` o una propiedad de visibilidad.
+
+## **BLOQUE 10. Almacenamiento local**
+
+### **Ejercicio 39. Guardar y recuperar datos**
+
+Crea una página con:
+
+- Un input para el nombre.
+- Un botón «Guardar».
+- Un párrafo para mostrar el nombre recuperado.
+- Un botón «Eliminar».
+
+Cuando pulses guardar:
+
+1. Lee el valor del input.
+2. Guárdalo en `localStorage` con la clave `nombre`.
+3. Muestra un mensaje indicando que se ha guardado.
+
+Cuando cargue la página:
+
+1. Recupera el valor almacenado.
+2. Si existe, muéstralo.
+3. Si no existe, muestra `"Anónimo"`.
+
+El botón eliminar debe borrar únicamente la clave `nombre`.
+
+### **Ejercicio 40. Guardar objetos con JSON**
+
+Utiliza:
+
+```
+let usuario = {
+    nombre: "Ana",
+    edad: 25,
+    activo: true
+};
+```
+
+Realiza:
+
+1. Convierte el objeto en texto JSON.
+2. Guárdalo en `localStorage`.
+3. Recupera el texto.
+4. Convierte el texto en un objeto.
+5. Muestra sus propiedades.
+6. Modifica la edad a 26.
+7. Guarda de nuevo el objeto actualizado.
+
+Comprueba el contenido desde las herramientas de desarrollador del navegador.
+
+### **Ejercicio 41. Recuperación y errores**
+
+Crea una clave `datos` en localStorage.
+
+Guarda primero un JSON válido y después sustituye su contenido por un texto que no sea JSON válido.
+
+Intenta recuperarlo utilizando `JSON.parse()` dentro de un `try/catch`.
+
+Cuando se produzca un error:
+
+- Muestra un mensaje.
+- Inicializa un array vacío.
+- Evita que el programa se detenga.
+
+**Aclaración:** `JSON.parse()` puede fallar si el texto almacenado no tiene formato JSON correcto.
+
+## **BLOQUE 11. Clases y POO**
+
+### **Ejercicio 42. Clase Producto**
+
+Crea una clase `Producto` con estas propiedades:
+
+- `nombre`.
+- `precio`.
+- `stock`.
+
+En el constructor recibe los tres valores.
+
+Añade:
+
+1. Un getter `valorStock` que devuelva el precio multiplicado por el stock.
+2. Un método `mostrarInformacion()` que devuelva nombre, precio y stock.
+3. Un método `vender(cantidad)` que reduzca el stock si hay unidades suficientes.
+4. Un método `reponer(cantidad)` que aumente el stock.
+
+Crea tres instancias y prueba los métodos.
+
+### **Ejercicio 43. Clase Alumno y propiedades calculadas**
+
+Crea una clase `Alumno` con:
+
+- `nombre`.
+- `notas`, que será un array.
+
+Añade:
+
+- `agregarNota(nota)`.
+- Un getter `media` que calcule el promedio de las notas.
+- Un getter `aprobado` que devuelva `true` si la media es al menos 5.
+- Un método `mostrar()` que devuelva el nombre y la media.
+
+Crea dos alumnos con notas diferentes y comprueba sus resultados.
+
+### **Ejercicio 44. Herencia**
+
+Crea una clase `Vehiculo` con:
+
+- `marca`.
+- `modelo`.
+
+Añade un método `mostrarDatos()` que devuelva ambas propiedades.
+
+Después crea:
+
+- `Coche`, que añade `numeroPuertas`.
+- `Moto`, que añade `cilindrada`.
+
+Las clases hijas deben utilizar `extends` y `super()`.
+
+Sobrescribe `mostrarDatos()` para incluir también la información específica de cada vehículo.
+
+### **Ejercicio 45. Validación mediante clases**
+
+Crea una clase `TareaUrgente` con:
+
+- `titulo`.
+- `prioridad`, cuyo valor inicial será `"ALTA"`.
+
+Las únicas prioridades válidas son:
+
+- ALTA.
+- MEDIA.
+- BAJA.
+
+Utiliza un setter para impedir que se asignen otros valores.
+
+Prueba:
+
+1. Crear una tarea sin indicar prioridad.
+2. Crear una tarea con prioridad MEDIA.
+3. Cambiar una tarea a BAJA.
+4. Intentar asignarle prioridad URGENTE.
+
+Debes comprobar cómo se comporta el setter cuando recibe un valor no permitido.
+
+### **Ejercicio 46. Arrays de instancias**
+
+Utiliza la clase `Producto` del ejercicio 42.
+
+Crea cinco instancias y guárdalas en un array.
+
+Realiza:
+
+1. Mostrar todas las instancias.
+2. Obtener los productos con stock.
+3. Obtener los nombres mediante `map()`.
+4. Calcular el valor total del inventario.
+5. Encontrar el producto más caro.
+6. Eliminar un producto concreto del array.
+
+**Aclaración:** los elementos son instancias de una clase, pero puedes recorrerlos y utilizar métodos de arrays igual que con los objetos literales.
+
+### **Ejercicio 47. Serialización y reconstrucción**
+
+Utiliza la clase `Producto`.
+
+1. Crea tres instancias.
+2. Guárdalas en un array.
+3. Convierte el array a JSON.
+4. Guarda el JSON en localStorage.
+5. Recupera el contenido.
+6. Utiliza `JSON.parse()`.
+7. Comprueba si los objetos recuperados siguen teniendo acceso a los métodos de `Producto`.
+8. Reconstruye cada objeto utilizando `new Producto(...)`.
+9. Comprueba que ahora puedes utilizar sus métodos.
+
+Este ejercicio es obligatorio antes de pasar a los gestores del examen.
+
+# **FASE 2. Ejercicios combinados**
+
+En esta fase no vamos a introducir aplicaciones enormes de golpe. Cada ejercicio tiene un objetivo funcional y requisitos concretos. Tendrás que reutilizar lo que has aprendido en la primera fase.
+
+## **BLOQUE 12. Arrays, objetos y funciones**
+
+### **Ejercicio 48. Inventario de una tienda**
+
+Crea un programa para gestionar los productos de una tienda.
+
+Utiliza este array inicial:
+
+```
+let productos = [
+    { id: 1, nombre: "Teclado", precio: 25, stock: 10 },
+    { id: 2, nombre: "Ratón", precio: 15, stock: 0 },
+    { id: 3, nombre: "Monitor", precio: 150, stock: 5 },
+    { id: 4, nombre: "Auriculares", precio: 40, stock: 8 }
+];
+```
+
+Crea las siguientes funciones:
+
+- `mostrarProductos()`: muestra todos los productos.
+- `buscarProducto(id)`: devuelve el producto que tenga ese identificador.
+- `calcularInventario()`: devuelve el valor total de los productos almacenados.
+- `productosDisponibles()`: devuelve los productos que tengan stock.
+- `venderProducto(id, cantidad)`: reduce el stock del producto indicado.
+
+Para vender:
+
+1. Busca el producto mediante su ID.
+2. Comprueba que exista.
+3. Comprueba que tenga unidades suficientes.
+4. Reduce su stock.
+5. Muestra el stock actualizado.
+
+**Variación:** añade una propiedad `categoria` y crea una función que filtre los productos de una categoría.
+
+### **Ejercicio 49. Gestión de alumnos**
+
+Crea un programa para gestionar las notas de un grupo.
+
+Utiliza estos datos:
+
+```
+let alumnos = [
+    { nombre: "Ana", notas: [7, 8, 6] },
+    { nombre: "Luis", notas: [4, 5, 3] },
+    { nombre: "Marta", notas: [9, 8, 10] },
+    { nombre: "Pedro", notas: [6, 5, 7] }
+];
+```
+
+Crea estas funciones:
+
+- `mostrarAlumnos()`: muestra todos los alumnos y sus notas.
+- `calcularMedia(alumno)`: recibe un objeto alumno y devuelve su media.
+- `mostrarAprobados()`: muestra los alumnos con media igual o superior a 5.
+- `buscarAlumno(nombre)`: devuelve el alumno indicado.
+- `mejorAlumno()`: devuelve el alumno con la media más alta.
+
+Después añade una función para incorporar una nueva nota a un alumno.
+
+**Condiciones:**
+
+- No calcules las medias manualmente.
+- Reutiliza `calcularMedia()` en las demás funciones.
+- Utiliza el array de objetos como fuente de datos.
+
+## **BLOQUE 13. DOM, arrays y eventos**
+
+### **Ejercicio 50. Listado interactivo de productos**
+
+Crea dos archivos: `index.html` y `script.js`.
+
+El HTML debe contener:
+
+- Un formulario con un campo para el nombre.
+- Un campo para el precio.
+- Un botón para añadir.
+- Un contenedor con id `listaProductos`.
+- Un párrafo para mostrar el total.
+
+En JavaScript crea un array de productos.
+
+Cada producto tendrá:
+
+```
+{
+    id: 1,
+    nombre: "Teclado",
+    precio: 25
+}
+```
+
+Tu aplicación debe permitir:
+
+1. Añadir un producto mediante el formulario.
+2. Guardarlo en el array.
+3. Mostrar todos los productos como tarjetas.
+4. Mostrar el precio de cada uno.
+5. Eliminar un producto concreto.
+6. Calcular el precio total de todos los productos.
+7. Actualizar el DOM después de cada modificación.
+
+**Organización obligatoria:**
+
+Crea una función `renderizarProductos()` que se encargue de borrar la representación anterior y dibujar nuevamente todos los elementos del array.
+
+No mezcles la lógica de los datos con la creación de cada elemento HTML.
+
+### **Ejercicio 51. Lista de compras**
+
+Crea una aplicación para gestionar una lista de compras.
+
+El HTML tendrá:
+
+- Un input para introducir productos.
+- Un botón para añadir.
+- Una lista `ul`.
+- Un contador de productos pendientes.
+- Un botón para borrar todos los productos.
+
+Cada producto tendrá estas propiedades:
+
+- `id`.
+- `nombre`.
+- `comprado`, inicialmente `false`.
+
+Tu aplicación debe permitir:
+
+1. Añadir productos.
+2. Mostrar los productos.
+3. Marcar un producto como comprado al pulsar su texto.
+4. Alternar entre comprado y pendiente.
+5. Mostrar los productos comprados con una clase CSS.
+6. Eliminar un producto mediante un botón.
+7. Actualizar el contador de pendientes.
+
+**Condiciones:**
+
+- Los datos deben almacenarse en un array de objetos.
+- El DOM debe actualizarse desde una función de renderizado.
+- Utiliza delegación de eventos para gestionar las acciones de la lista.
+
+**Variación:** añade un botón para mostrar únicamente los productos pendientes.
+
+## **BLOQUE 14. Formularios, validación y DOM**
+
+### **Ejercicio 52. Registro de usuarios**
+
+Crea una página con un formulario de registro.
+
+Campos:
+
+- Nombre.
+- Correo electrónico.
+- Edad.
+- Contraseña.
+- Confirmación de contraseña.
+
+Requisitos:
+
+1. El nombre será obligatorio y tendrá entre 3 y 30 caracteres.
+2. El correo deberá tener formato válido.
+3. La edad deberá estar entre 16 y 100.
+4. La contraseña tendrá al menos 8 caracteres.
+5. La contraseña deberá contener una mayúscula, una minúscula y un número.
+6. La confirmación deberá coincidir con la contraseña.
+
+Cuando se envíe el formulario:
+
+- Evita el envío automático.
+- Comprueba los campos.
+- Muestra los errores correspondientes.
+- Si todo es válido, crea un objeto con los datos del usuario.
+- Muestra el usuario registrado en el DOM.
+
+No guardes todavía los datos en localStorage.
+
+**Variación:** añade un checkbox para aceptar las condiciones. Sin marcarlo, no se permitirá el registro.
+
+### **Ejercicio 53. Calculadora de pedidos**
+
+Crea una aplicación para calcular pedidos de una tienda.
+
+El formulario debe tener:
+
+- Concepto.
+- Cantidad.
+- Precio unitario.
+- Descuento, expresado en porcentaje.
+
+La aplicación debe:
+
+1. Leer los valores del formulario.
+2. Comprobar que la cantidad sea superior a cero.
+3. Comprobar que el precio sea positivo.
+4. Comprobar que el descuento esté entre 0 y 100.
+5. Calcular el subtotal.
+6. Calcular el descuento.
+7. Calcular el importe final.
+8. Mostrar el desglose en el DOM.
+
+Utiliza una función independiente para cada cálculo.
+
+Después modifica el formulario para permitir añadir varios productos y calcular el total general.
+
+## **BLOQUE 15. DOM, eventos y almacenamiento**
+
+### **Ejercicio 54. Lista de tareas persistente**
+
+Crea una aplicación con:
+
+- Un input para el título.
+- Un botón para añadir.
+- Una lista `ul`.
+- Un contador de tareas pendientes.
+- Un botón para borrar todas las tareas.
+
+Cada tarea tendrá:
+
+```
+{
+    id: 1,
+    titulo: "Estudiar JavaScript",
+    completada: false
+}
+```
+
+Tu programa debe:
+
+1. Recuperar las tareas guardadas cuando se abra la página.
+2. Mostrar las tareas recuperadas.
+3. Permitir añadir nuevas tareas.
+4. Guardar los cambios en localStorage.
+5. Marcar una tarea como completada.
+6. Cambiar su estado entre `true` y `false`.
+7. Eliminar una tarea concreta.
+8. Eliminar todas las tareas.
+9. Actualizar el contador después de cada modificación.
+
+**Condiciones:**
+
+- El array será la estructura que contiene los datos.
+- LocalStorage guardará una representación JSON del array.
+- Crea una función `guardarTareas()`.
+- Crea una función `cargarTareas()`.
+- Crea una función `renderizarTareas()`.
+- Utiliza delegación de eventos.
+
+No utilices clases todavía. El objetivo es comprender cómo funciona la aplicación sin POO.
+
+### **Ejercicio 55. Preferencias de usuario**
+
+Crea una página con:
+
+- Un selector de color.
+- Un selector de tamaño de texto entre 8 y 30 píxeles.
+- Un botón para guardar preferencias.
+- Un texto de ejemplo.
+
+Al pulsar guardar:
+
+1. Lee el color seleccionado.
+2. Lee el tamaño.
+3. Guarda ambos valores en localStorage.
+4. Aplica las preferencias al texto.
+
+Cuando se recargue la página:
+
+1. Recupera las preferencias.
+2. Comprueba si existen.
+3. Si existen, aplícalas.
+4. Si no existen, utiliza valores predeterminados.
+
+## **BLOQUE 16. Clases, arrays y DOM**
+
+### **Ejercicio 56. Gestor de productos con POO**
+
+Crea una clase `Producto` con:
+
+- `id`.
+- `nombre`.
+- `precio`.
+- `stock`.
+
+Añade:
+
+- Un getter `valorTotal` que calcule precio por stock.
+- Un método `mostrarInformacion()`.
+- Un método `reponer(cantidad)`.
+- Un método `vender(cantidad)`.
+
+Después:
+
+1. Crea un array de instancias.
+2. Muestra cada producto en una tarjeta HTML.
+3. Muestra su valor total.
+4. Añade un botón para reponer unidades.
+5. Añade un botón para vender unidades.
+6. Añade un botón para eliminar el producto.
+7. Actualiza el DOM después de cada acción.
+
+**Condición:** las operaciones de stock deben realizarse mediante los métodos de la clase, no modificando directamente las propiedades desde los eventos.
+
+## **BLOQUE 17. POO y persistencia**
+
+### **Ejercicio 57. Gestor de tareas con herencia**
+
+Este ejercicio es la preparación directa del pre-examen.
+
+Crea tres clases.
+
+**Clase&#x20;**`Tarea`**:**
+
+- `id`.
+- `titulo`.
+- `completada`, inicialmente `false`.
+- Método `mostrar()` que devuelva el título.
+- Método `alternarEstado()` que cambie el estado de completada.
+
+**Clase&#x20;**`TareaUrgente`**:**
+
+- Hereda de `Tarea`.
+- Añade `prioridad`.
+- Su prioridad inicial será `"ALTA"`.
+- Solamente admite ALTA, MEDIA o BAJA.
+- Sobrescribe `mostrar()` para añadir la prioridad al título.
+
+**Clase&#x20;**`Recordatorio`**:**
+
+- Hereda de `Tarea`.
+- Añade `descripcion`.
+- Sobrescribe `mostrar()` para devolver `titulo: descripcion`.
+- Añade un getter `longitud` que devuelva los caracteres de la descripción.
+
+Después:
+
+1. Crea una instancia de cada clase.
+2. Guarda las instancias en un array.
+3. Recorre el array.
+4. Llama a `mostrar()` desde cada objeto.
+5. Comprueba que cada clase devuelve su propio formato.
+6. Cambia el estado de una tarea.
+7. Comprueba el getter `longitud` de un recordatorio.
+
+**Importante:** no crees todavía el gestor ni utilices localStorage. Primero comprueba que las tres clases funcionan correctamente.
+
+### **Ejercicio 58. Reconstrucción de instancias de diferentes clases**
+
+Continúa con las clases del ejercicio anterior.
+
+Ahora debes guardar y recuperar las tareas.
+
+Añade una propiedad `tipo` a cada clase:
+
+- Tarea normal: `"normal"`.
+- Tarea urgente: `"urgente"`.
+- Recordatorio: `"recordatorio"`.
+
+Realiza:
+
+1. Crea varias instancias.
+2. Guárdalas en un array.
+3. Convierte el array a JSON.
+4. Guarda el resultado en localStorage.
+5. Recupera el JSON.
+6. Convierte el texto a objetos planos.
+7. Recorre los objetos recuperados.
+8. Según la propiedad `tipo`, reconstruye cada objeto con la clase correspondiente.
+9. Guarda las instancias reconstruidas en un nuevo array.
+10. Comprueba que puedes llamar a `mostrar()` y a los getters.
+
+**Aclaración:** no basta con utilizar `new Tarea()` para todos. Debes distinguir qué clase corresponde a cada objeto.
+
+### **Ejercicio 59. Clase gestora**
+
+Continúa con el ejercicio 58.
+
+Crea una clase `GestorTareas`.
+
+El constructor recibirá el identificador de un elemento `ul`.
+
+La clase debe tener:
+
+- Un array para las tareas.
+- Un método `add(tarea)`.
+- Un método `getAll()`.
+- Un método `get(id)`.
+- Un método `delete(id)`.
+- Un método `render()`.
+- Un método para guardar los datos.
+- Un método para cargar y reconstruir las instancias.
+
+El comportamiento debe ser el siguiente:
+
+1. Al crear el gestor, debe localizar el contenedor HTML.
+2. Al añadir una tarea, debe incorporarla al array.
+3. Después de añadirla, debe guardar los datos.
+4. `getAll()` debe devolver las tareas actuales.
+5. `get(id)` debe devolver la tarea correspondiente.
+6. `delete(id)` debe eliminar la tarea y actualizar el almacenamiento.
+7. `render()` debe representar todas las tareas en el `ul`.
+
+**Condición:** el gestor será responsable de administrar los datos y la persistencia. Las clases de tareas serán responsables de su propia información y comportamiento.
+
+# **FASE 3. Preparación y adaptación al examen**
+
+Esta fase se basa en los dos ejercicios reales del examen del 24 de noviembre y en el PDF del pre-examen.
+
+Aquí sí utilizaremos los archivos originales. Trabajaremos sobre copias para no perder el material entregado.
+
+## **BLOQUE 18. Ejercicio de gastos**
+
+5 puntos en el examen
+
+Carpeta de trabajo:
+
+```
+fase3_examen/18_gastos/
+```
+
+Archivos originales que debes copiar:
+
+```
+gastos.html
+gastos.js
+```
+
+El HTML ya contiene el formulario con concepto, importe y categoría, el listado y el total. Tu trabajo consiste en implementar la lógica JavaScript.
+
+### **Ejercicio 60. Crear la clase Gasto**
+
+Implementa una clase `Gasto`.
+
+Debe tener:
+
+- `concepto`, de tipo texto.
+- `importe`, de tipo número.
+- `categoria`, de tipo texto.
+
+Añade un constructor que reciba esos tres valores.
+
+Añade un getter `esAlto` que devuelva:
+
+- `true` si el importe es igual o superior a 50.
+- `false` si es inferior a 50.
+
+Añade un método `formatear()` que devuelva el texto con este formato:
+
+```
+[Alimentación] Compra semanal — 75.50 €
+```
+
+Prueba la clase creando tres instancias:
+
+- Un gasto de 25 €.
+- Un gasto de 50 €.
+- Un gasto de 80 €.
+
+Comprueba que el getter distingue correctamente los tres casos.
+
+**Aclaración:** en este examen `esAlto` es una propiedad calculada mediante un getter. Se consulta como `gasto.esAlto`, no como `gasto.esAlto()`.
+
+### **Ejercicio 61. Recoger los datos del formulario**
+
+Utiliza el formulario existente en `gastos.html`.
+
+Cuando se pulse «Añadir Gasto»:
+
+1. Intercepta el evento `submit`.
+2. Evita el comportamiento predeterminado del formulario.
+3. Obtén el concepto mediante su input.
+4. Obtén el importe mediante su input.
+5. Obtén la categoría mediante su select.
+6. Comprueba cómo devuelve el valor un input de tipo número.
+7. Convierte el importe a número.
+8. Crea una instancia de `Gasto`.
+9. Guarda la instancia en un array llamado `gastos`.
+10. Limpia los campos del formulario.
+
+**Aclaración importante:** aunque el input sea `type="number"`, su propiedad `.value` devuelve texto. Debes convertirlo antes de utilizarlo como importe numérico.
+
+### **Ejercicio 62. Pintar gastos en el DOM**
+
+Crea una función:
+
+```
+renderizarGastos()
+```
+
+Debe recorrer el array `gastos` y representar cada gasto como un `li` dentro de `ul#listaGastos`.
+
+Cada elemento debe:
+
+1. Mostrar el texto de `formatear()`.
+2. Tener la clase `gasto-alto` cuando `esAlto` sea verdadero.
+3. Mostrar un botón «Eliminar».
+
+Además, la función debe calcular la suma de todos los importes y actualizar `span#totalGastos` con dos decimales.
+
+**Condición:** cada vez que se añada un gasto, vuelve a ejecutar `renderizarGastos()`.
+
+### **Ejercicio 63. Persistir los gastos**
+
+Ahora tienes que conseguir que los gastos no desaparezcan al recargar la página.
+
+Implementa estas operaciones:
+
+1. Después de añadir un gasto, guarda el array en localStorage.
+2. Utiliza la clave `mis_gastos`.
+3. Convierte el array a JSON antes de guardarlo.
+4. Cuando se cargue la página, recupera los datos.
+5. Convierte el JSON a un array.
+6. Reconstruye cada elemento mediante `new Gasto(...)`.
+7. Guarda las instancias recuperadas en `gastos`.
+8. Ejecuta `renderizarGastos()`.
+
+Comprueba que:
+
+- Los gastos siguen apareciendo después de recargar.
+- El getter `esAlto` continúa funcionando.
+- El método `formatear()` continúa funcionando.
+
+**Aclaración:** `JSON.parse()` recupera objetos planos. No recupera automáticamente los métodos ni los getters de la clase.
+
+### **Ejercicio 64. Vaciar todos los gastos**
+
+El HTML ya tiene el botón `btnVaciar`.
+
+Añade su evento.
+
+Cuando se pulse:
+
+1. Vacía el array `gastos`.
+2. Elimina la clave `mis_gastos` de localStorage.
+3. Ejecuta `renderizarGastos()`.
+4. Comprueba que el listado queda vacío.
+5. Comprueba que el total vuelve a 0.00.
+
+**Importante:** vaciar el array y eliminar el almacenamiento son dos operaciones distintas. Debes hacer ambas.
+
+### **Ejercicio 65. Eliminar un gasto concreto**
+
+Ahora cada gasto tiene su botón «Eliminar».
+
+Debes conseguir que se elimine únicamente el gasto correspondiente.
+
+Requisitos:
+
+1. Cada gasto debe tener un identificador único.
+2. El identificador debe estar disponible en el elemento HTML.
+3. Al pulsar «Eliminar», debes identificar qué gasto corresponde al botón.
+4. Elimina ese gasto del array.
+5. Actualiza el almacenamiento.
+6. Actualiza la lista y el total.
+
+**Condición:** utiliza delegación de eventos. El listener debe estar asociado a `ul#listaGastos`, no a cada botón individual.
+
+**Aclaración:** puedes utilizar un atributo `data-id` en el elemento HTML para relacionar el elemento visual con el objeto del array.
+
+### **Ejercicio 66. Añadir una categoría nueva**
+
+Modifica el HTML para añadir una categoría llamada `"Salud"`.
+
+Después:
+
+1. Comprueba que puedes seleccionar la nueva categoría.
+2. Añade un gasto de Salud.
+3. Comprueba que se almacena correctamente.
+4. Recarga la página.
+5. Comprueba que se recupera la categoría.
+
+No modifiques la estructura de la clase `Gasto`: ya está preparada para recibir una categoría como texto.
+
+### **Ejercicio 67. Añadir un filtro por categoría**
+
+Añade un segundo `select` que permita seleccionar:
+
+- Todas.
+- Alimentación.
+- Transporte.
+- Ocio.
+- Otros.
+- Salud.
+
+Cuando cambie el selector:
+
+1. Obtén la categoría elegida.
+2. Filtra el array `gastos`.
+3. Muestra solamente los gastos de esa categoría.
+4. Si se selecciona «Todas», muestra todos.
+
+**Condición:** el filtro no debe eliminar datos del array ni modificar localStorage.
+
+**Aclaración:** diferencia el array original de gastos del array temporal que utilizas para representar el resultado filtrado.
+
+### **Ejercicio 68. Modificar el getter esAlto**
+
+Cambia temporalmente la condición del getter.
+
+Ahora un gasto será considerado alto cuando sea igual o superior a 100 €.
+
+Comprueba:
+
+- Qué parte de la clase tienes que modificar.
+- Si necesitas cambiar `renderizarGastos()`.
+- Si necesitas cambiar la estructura del array.
+- Si necesitas modificar localStorage.
+
+Después vuelve a dejar el límite original de 50 €.
+
+### **Ejercicio 69. Añadir un método para formatear el importe**
+
+Modifica `Gasto` para añadir un método llamado `formatearImporte()`.
+
+Debe devolver únicamente el importe con dos decimales y el símbolo del euro.
+
+Después modifica `formatear()` para utilizar el nuevo método.
+
+**Objetivo:** practicar cómo un método de una clase puede reutilizar otro método de la misma clase mediante `this`.
+
+### **Ejercicio 70. Cambio de estructura de persistencia**
+
+Ahora los datos deben guardarse con esta estructura:
+
+```
+{
+    version: 1,
+    gastos: []
+}
+```
+
+Modifica el guardado y la recuperación para que:
+
+1. Se almacene el número de versión.
+2. Los gastos se encuentren dentro de la propiedad `gastos`.
+3. Se recuperen desde esa propiedad.
+4. Se reconstruyan las instancias.
+5. Se muestre un array vacío si no existen datos.
+
+No cambies el funcionamiento de añadir, eliminar o renderizar.
+
+## **BLOQUE 19. Ejercicio de envíos**
+
+5 puntos en el examen
+
+Carpeta de trabajo:
+
+```
+fase3_examen/19_envios/
+```
+
+Archivos originales:
+
+```
+envio.html
+datos.js
+control_envio.js
+realizado.html
+```
+
+En el ZIP tienes un array `VEHICULOS` con ocho vehículos y sus propiedades.
+
+Es importante que utilices esos datos y no escribas los vehículos manualmente en el HTML.
+
+### **Ejercicio 71. Configurar el formulario y sus validaciones**
+
+Modifica `envio.html`.
+
+Configura los campos con estos tipos:
+
+| Campo           | Tipo     |
+| --------------- | -------- |
+| Código          | text     |
+| Email           | email    |
+| Peso            | number   |
+| Vehículo        | select   |
+| Frágil          | checkbox |
+| Ecológico       | checkbox |
+| Confirmar envío | submit   |
+
+Añade los atributos `name` correspondientes.
+
+Configura las validaciones:
+
+- Todos los campos son obligatorios excepto los dos checkbox.
+- El código debe contener exactamente tres letras mayúsculas, un guion y entre cuatro y seis dígitos.
+- El peso no puede ser inferior a 1 kg.
+
+Añade CSS para:
+
+- Bordes rojos en campos inválidos.
+- Bordes verdes en campos válidos.
+- No aplicar el borde verde a los checkbox opcionales.
+
+**Aclaración:** el patrón del código puede expresarse mediante una expresión regular. Debes asegurarte de que no se admitan letras minúsculas ni caracteres adicionales.
+
+### **Ejercicio 72. Cargar vehículos desde datos.js**
+
+Enlaza `datos.js` y `control_envio.js` en el HTML, respetando el orden de carga.
+
+En JavaScript, utiliza el array `VEHICULOS`.
+
+Tu tarea:
+
+1. Seleccionar el `select` de vehículos.
+2. Recorrer el array.
+3. Crear un elemento `option` para cada vehículo.
+4. Asignar a cada opción el identificador del vehículo como `value`.
+5. Mostrar su nombre y capacidad máxima.
+
+Por ejemplo, una opción debe visualizarse así:
+
+```
+Bicicleta Eléctrica (Máx: 20 kg)
+```
+
+Comprueba que aparecen los ocho vehículos y que el valor de cada opción es su `id`, no su nombre.
+
+### **Ejercicio 73. Obtener el vehículo seleccionado**
+
+Cuando cambie el selector:
+
+1. Obtén el identificador seleccionado.
+2. Busca el objeto correspondiente dentro de `VEHICULOS`.
+3. Guarda el resultado en una variable.
+4. Muestra por consola el nombre, la capacidad y la tarifa base.
+
+**Aclaración:** puedes utilizar `find()` para localizar el vehículo.
+
+No escribas ocho condiciones `if` para determinar qué vehículo se ha seleccionado.
+
+### **Ejercicio 74. Modificar el peso máximo**
+
+Continúa con el ejercicio anterior.
+
+Cada vez que se seleccione un vehículo:
+
+1. Obtén su capacidad.
+2. Selecciona el input del peso.
+3. Modifica su atributo `max` con la capacidad correspondiente.
+4. Comprueba el valor de `max` en el HTML desde las herramientas de desarrollador.
+5. Introduce un peso superior al máximo.
+6. Comprueba que el formulario detecta la invalidez.
+
+**Aclaración:** el atributo `max` puede modificarse desde JavaScript. No necesitas crear un input diferente para cada vehículo.
+
+### **Ejercicio 75. Calcular la tarifa base**
+
+Cuando se seleccione un vehículo:
+
+1. Busca el objeto correspondiente.
+2. Obtén `tarifaBase`.
+3. Muestra el valor en `span#tarifaBase`.
+4. Si todavía no hay vehículo seleccionado, muestra `0.00`.
+
+Utiliza `toFixed(2)` para representar dos decimales.
+
+### **Ejercicio 76. Calcular el suplemento por peso**
+
+El suplemento por peso se calcula mediante:
+
+\\[ \text{peso} \times \text{precioKg} \\]
+
+Tu tarea:
+
+1. Obtén el peso introducido.
+2. Obtén el vehículo seleccionado.
+3. Recupera su `precioKg`.
+4. Calcula el suplemento.
+5. Muestra el resultado en `span#suplementoPeso`.
+
+Actualiza el resultado cuando cambie el peso o el vehículo.
+
+**Aclaración:** `.value` devuelve texto. Convierte el peso a número antes de multiplicarlo.
+
+### **Ejercicio 77. Calcular el suplemento frágil**
+
+El suplemento por mercancía frágil es:
+
+- 5 € si está marcada.
+- 0 € si no está marcada.
+
+Cuando cambie el checkbox:
+
+1. Comprueba su propiedad `checked`.
+2. Calcula el suplemento.
+3. Actualiza `span#suplementoFragil`.
+
+También debe actualizarse el resumen si cambia el vehículo o el peso.
+
+### **Ejercicio 78. Calcular el coste total**
+
+El coste total es la suma de:
+
+- Tarifa base.
+- Suplemento por peso.
+- Suplemento frágil.
+
+Crea una función `actualizarResumen()`.
+
+Esta función debe:
+
+1. Obtener el vehículo.
+2. Obtener el peso.
+3. Comprobar si está marcada la casilla de mercancía frágil.
+4. Calcular los tres importes.
+5. Calcular el coste total.
+6. Actualizar los cuatro elementos del resumen.
+
+Llama a esta función cuando cambie:
+
+- El vehículo.
+- El peso.
+- La casilla de mercancía frágil.
+
+**Condición:** no repitas el mismo cálculo en tres listeners diferentes. Los listeners deben llamar a la función común.
+
+### **Ejercicio 79. Validar mercancía frágil**
+
+Ahora debes controlar la propiedad `admiteFragil`.
+
+Cuando se seleccione un vehículo y se marque «Mercancía Frágil»:
+
+1. Comprueba si el vehículo admite mercancía frágil.
+2. Si no la admite, utiliza `setCustomValidity()` en el checkbox.
+3. Introduce un mensaje descriptivo.
+4. Muestra el mensaje en `span#errorFragil`.
+5. Impide que el formulario se envíe.
+
+Cuando la condición vuelva a ser válida:
+
+1. Limpia el error personalizado.
+2. Vacía el mensaje del `span`.
+
+Prueba con:
+
+- Dron de Reparto.
+- Bicicleta Eléctrica.
+- Triciclo Eléctrico de Carga.
+
+### **Ejercicio 80. Validar envío ecológico**
+
+Utiliza la propiedad `ecologico` de cada vehículo.
+
+Cuando se marque el checkbox ecológico:
+
+1. Comprueba el vehículo seleccionado.
+2. Comprueba su propiedad `ecologico`.
+3. Si es `false`, establece un error personalizado.
+4. Muestra el mensaje en `span#errorEcologico`.
+5. Bloquea el envío.
+
+Cuando la condición vuelva a ser válida, limpia el error.
+
+Prueba con una moto, una furgoneta eléctrica y un camión ligero.
+
+### **Ejercicio 81. Validar el envío completo**
+
+Ahora debes comprobar todo el formulario.
+
+Cuando se pulse «Confirmar Envío»:
+
+1. Intercepta el evento `submit`.
+2. Comprueba los campos HTML5.
+3. Comprueba el peso máximo según el vehículo.
+4. Comprueba la mercancía frágil.
+5. Comprueba el envío ecológico.
+6. Si hay errores, evita el envío.
+7. Muestra los errores correspondientes.
+8. Si todo es válido, permite que el formulario se envíe a `realizado.html`.
+
+**Aclaración:** no debes eliminar los mensajes de error antes de comprobar si las condiciones siguen siendo incorrectas. Cada validación debe actualizar su propio estado.
+
+### **Ejercicio 82. Modificación completa de las tarifas**
+
+Ahora modifica el supuesto práctico.
+
+Añade un nuevo concepto:
+
+- Suplemento urgente: 8 € cuando se marque una nueva casilla `envioUrgente`.
+- Suplemento normal: 0 €.
+
+Debes:
+
+1. Añadir la casilla al HTML.
+2. Añadir su `name`.
+3. Crear un `span` en el resumen.
+4. Modificar `actualizarResumen()`.
+5. Calcular el nuevo coste total.
+6. Comprobar que el resumen se actualiza al marcar y desmarcar la casilla.
+7. Comprobar que el formulario sigue validándose correctamente.
+
+**Objetivo:** modificar una aplicación que ya funciona sin romper las partes que no necesitan cambios.
+
+## **BLOQUE 20. Simulacros de examen**
+
+Los tres simulacros se harán sin soluciones, sin indicaciones de qué método debes utilizar y con requisitos completos.
+
+La diferencia es que irán aumentando de dificultad.
+
+### **Ejercicio 83. Simulacro de integración**
+
+Sin límite de tiempo
+
+**Aplicación: Gestor de biblioteca**
+
+Crea una aplicación que permita gestionar libros.
+
+Cada libro tendrá:
+
+- Identificador.
+- Título.
+- Autor.
+- Precio.
+- Estado de lectura (`leido`, inicialmente `false`).
+
+Requisitos:
+
+1. Crea una clase `Libro`.
+2. Añade un getter `esCaro` que devuelva `true` cuando el precio sea igual o superior a 30 €.
+3. Añade un método `mostrar()` que devuelva título y autor.
+4. Crea un array de instancias.
+5. Crea un formulario para introducir libros.
+6. Muestra los libros mediante elementos `li`.
+7. Permite marcar un libro como leído.
+8. Permite eliminar libros.
+9. Añade un filtro para mostrar libros leídos o pendientes.
+10. Guarda los libros en localStorage.
+11. Recupera los libros al cargar la página.
+12. Reconstruye las instancias.
+
+**Condiciones:**
+
+- Utiliza funciones para separar las operaciones.
+- Utiliza delegación de eventos.
+- No mezcles la creación de instancias con la función de renderizado.
+- El estado de lectura debe conservarse al recargar.
+
+### **Ejercicio 84. Simulacro de examen práctico**
+
+90 minutos
+
+**Ejercicio 1. Gestor de reservas (5 puntos)**
+
+Crea una aplicación para gestionar reservas de actividades.
+
+Cada reserva tendrá:
+
+- Identificador.
+- Nombre de la persona.
+- Actividad.
+- Número de plazas.
+- Precio por plaza.
+
+Requisitos:
+
+1. Crea una clase `Reserva`.
+2. Añade un getter `importeTotal`.
+3. Añade un método `mostrar()` que devuelva la información de la reserva.
+4. Crea un formulario para introducir reservas.
+5. Intercepta el evento `submit`.
+6. Crea instancias y almacénalas en un array.
+7. Representa las reservas como elementos `li`.
+8. Muestra el importe total de todas las reservas.
+9. Añade un botón para eliminar una reserva.
+10. Guarda las reservas en localStorage.
+11. Recupera los datos al cargar la página.
+12. Reconstruye las instancias.
+13. Añade un botón para borrar todas las reservas.
+
+Utiliza delegación de eventos para eliminar reservas.
+
+**Ejercicio 2. Gestión de alquileres (5 puntos)**
+
+Crea un formulario para calcular el precio de un alquiler de vehículos.
+
+El archivo `datos.js` tendrá un array con vehículos que incluya:
+
+- `id`.
+- `nombre`.
+- `precioDia`.
+- `diasMaximos`.
+- `electrico`.
+
+El formulario tendrá:
+
+- Código de reserva.
+- Correo electrónico.
+- Número de días.
+- Vehículo.
+- Checkbox para solicitar vehículo eléctrico.
+
+Requisitos:
+
+1. Validar el código con una expresión regular: dos letras mayúsculas, un guion y cinco números.
+2. Validar el correo.
+3. Establecer un mínimo de un día.
+4. Cargar los vehículos desde el array.
+5. Mostrar el nombre y precio por día en cada opción.
+6. Modificar el máximo de días según el vehículo.
+7. Calcular el precio base.
+8. Añadir un suplemento de 12 € por vehículo eléctrico.
+9. Mostrar el coste total con dos decimales.
+10. Si se solicita vehículo eléctrico y el seleccionado no es eléctrico, bloquear el formulario mediante `setCustomValidity()`.
+11. Mostrar los errores correspondientes.
+12. Permitir el envío cuando todos los campos sean válidos.
+
+Este simulacro utiliza los mismos tipos de conocimientos que el examen, pero cambia el contexto y los datos.
+
+### **Ejercicio 85. Simulacro final**
+
+90 minutos · Sin pistas
+
+Este será el examen de comprobación final.
+
+**Ejercicio 1. Gestor de incidencias (5 puntos)**
+
+Crea una aplicación para registrar incidencias.
+
+Clases:
+
+`Incidencia`:
+
+- ID.
+- Título.
+- Descripción.
+- Estado, inicialmente `"pendiente"`.
+- Getter `esUrgente`.
+- Método `mostrar()`.
+
+`IncidenciaUrgente`:
+
+- Hereda de `Incidencia`.
+- Añade un nivel de prioridad.
+- Solo admite ALTA, MEDIA y BAJA.
+
+Requisitos:
+
+1. Crear las clases.
+2. Crear instancias.
+3. Guardarlas en un array.
+4. Crear un formulario para registrar incidencias.
+5. Renderizar las incidencias en una lista.
+6. Permitir cambiar su estado.
+7. Permitir eliminarlas.
+8. Aplicar una clase CSS a las urgentes.
+9. Guardar los datos en localStorage.
+10. Recuperarlos y reconstruir las instancias.
+11. Utilizar delegación de eventos.
+
+**Ejercicio 2. Gestión de transporte (5 puntos)**
+
+Crea un formulario para calcular el coste de transportar mercancías.
+
+El archivo `datos.js` contendrá un array de transportes con:
+
+- Identificador.
+- Nombre.
+- Capacidad.
+- Tarifa base.
+- Precio por kilogramo.
+- Admite mercancía frágil.
+- Es ecológico.
+
+El formulario solicitará:
+
+- Código de transporte.
+- Email.
+- Peso.
+- Transporte seleccionado.
+- Mercancía frágil.
+- Transporte ecológico.
+
+Requisitos:
+
+1. Validar el código con una expresión regular.
+2. Validar los campos obligatorios.
+3. Cargar los transportes desde el array.
+4. Actualizar el peso máximo según el transporte.
+5. Calcular la tarifa base.
+6. Calcular el suplemento por peso.
+7. Añadir un suplemento de 7 € por mercancía frágil.
+8. Mostrar el coste total.
+9. Validar las condiciones de mercancía frágil.
+10. Validar las condiciones ecológicas.
+11. Mostrar errores personalizados.
+12. Bloquear el envío cuando existan errores.
+
+# **Una parte adicional importante del pre-examen**
+
+Hay cuatro requisitos del PDF de `Ejercicios Pre-Examen` que quiero que tengas especialmente presentes, porque no basta con saber crear clases y guardarlas.
+
+Cuando termines los ejercicios 57, 58 y 59, tendrás que comprobar también lo siguiente:
+
+1. **Renderizado desde la propia clase:** cada tarea debe tener un método `render()` que cree y devuelva un `li`.
+2. **Estado visual:** si está completada, su texto debe aparecer tachado.
+3. **Prioridad visual:** las tareas urgentes deben incorporar una clase CSS con su prioridad.
+4. **Gestor:** su constructor recibe el ID del `ul`, y el método interno de renderizado debe ser privado u oculto.
+5. **Interacción:** pulsar el texto alterna el estado de la tarea; pulsar eliminar borra esa tarea.
+6. **Formulario:** permite crear e insertar nuevas tareas.
+7. **Actualización:** un botón permite refrescar la lista desde localStorage.
+
+Estos requisitos corresponden al enunciado original, especialmente a sus apartados 4, 5 y 6.&#x20;
+
+Ejercicios Pre-Examen.pdf
+
+
+
+# **Cómo empezaremos realmente**
+
+No tienes que resolver los 85 ejercicios de golpe. Este documento es el recorrido completo para que no falte ningún bloque.
+
+Nuestro punto de partida será:
+
+**Primer ejercicio que vas a realizar**
+
+Inicio
+
+**Ejercicio 1. Declaración y asignación de variables**
+
+Archivo: `fase1_independientes/01_variables/ejercicio01.js`
+
+Tendrás que declarar las cuatro variables del producto, mostrar sus valores y tipos, calcular el valor total del inventario y construir una descripción mediante una plantilla literal.
+
+No necesitas saber todavía reasignar variables, utilizar bucles ni crear funciones. Eso llegará en los ejercicios siguientes.
+
+**Criterio para avanzar**
+
+Cuando me pases tu código, revisaremos:
+
+- Si has elegido correctamente `let` y `const`.
+- Si los tipos son los esperados.
+- Si las operaciones utilizan los valores correctos.
+- Si entiendes cómo funciona la plantilla literal.
+
+Una última regla: si durante un ejercicio descubres que no entiendes una parte concreta, nos detenemos ahí. No voy a resolverte el resto ni a avanzar acumulando dudas.
+
+**Este será nuestro cuaderno de trabajo completo para Desarrollo Cliente.**

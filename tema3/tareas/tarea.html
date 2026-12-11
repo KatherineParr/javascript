@@ -5,8 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tareas</title>
     <script src="tareas.js" defer></script>
+    <style>
+        .high {background-color: red;}
+        .medium {background-color: orange;}
+        .low {background-color: green;}
+    </style>
 </head>
 <body>
+    <form action="" id="formCreateTask">
+        <p>
+            <label for="title">Titulo</label>
+            <input type="text" name="title" id="title" required minlength="3" maxlength="3">
+        </p>
+        <p>
+            <label for="priority">Prioridad</label>
+            <select name="priority" id="priority" required>
+                <option value="" selected disabled>Elige una opcion</option>
+                <option value="low" class="low">Baja</option>
+                <option value="medium" class="medium">Media</option>
+                <option value="high" class="high">alta</option>
+            </select>
+        </p>
+        <p>
+            <input .type="checkbox" .name="start-node" id="start-node">
+            <label for="start-node">Nodo de inicio</label>
+        </p>
+        <p>
+            <button type="submit">Crear</button>
+        </p>
+    </form>
     <h1>Tareas</h1>
     <ul id="tasks-list"></ul>
 </body>

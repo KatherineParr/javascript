@@ -1,0 +1,4 @@
+//esto es una plantilla literal (o SafeArray, la varible declarada es igual a eso), dentro de `` y usando ${} para poner variables dentro, tipo java y python
+const descripcion = `El producto es ${nombre}, y su precio es ${precio}`
+
+
