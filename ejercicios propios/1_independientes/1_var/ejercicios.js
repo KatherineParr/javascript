@@ -125,10 +125,19 @@ const valorBoolean6 = Boolean(valor6)
 console.log("A boolean:")
 console.log(valorBoolean1, valorBoolean2, valorBoolean3, valorBoolean4, valorBoolean5, valorBoolean6)
 
-//al convertir una cadena vacia a numero (valor 3) sale 0 porque
-//al convertir hola a numero sale nan porque
-//al converitr nan a numero  mientras quye al converitr false 
-//una cadena vacia se convierte en false poruqe el booleano basico verific que
+//al convertir una cadena vacia a numero (valor 3) sale 0 porque asi lo interpreta java
+
+//al convertir hola a numero sale nan (not a number) porque un una cadena con texto
+//(sin un numero dentro) no representa ningun numero y no se puede convertir a tal
+//aunque nan sigue siendo number con typeoff
+
+//ambos se convierten en 0 con number, la diferencia es que al converitr nan a numero  
+//nan se representa comoi ausencia de valor, o sea, 0, mientras quye al converitr false, el
+//0 es el equivalente a falso en binario, o false y 1 true
+
+
+//una cadena vacia se convierte en false poruqe el booleano basico sin considiones en string 
+//verifica si la cadena tiene carecteres o no,  
 
 
 
@@ -137,110 +146,62 @@ console.log(" ")
 console.log("EJERCICIO 5:")
 
 let valores = [0, 1, "", "hola", null, undefined, false, true, NaN, [], {}]
+let contadorTRUE = 0
+let contadorFALSE = 0
 
+for (let i = 0; i < valores.length; i++) {
+    const element = valores[i];
 
+    console.log("Index: ", i)
+    console.log("Valor: ", element)
+    console.log("Boolean del valor: ", Boolean(element))
 
+    if (Boolean(element) == true) {
+        contadorTRUE++
+    }else{
+        contadorFALSE++
+    }
+}
 
+console.log("Contador de valores true: ", contadorTRUE)  
+console.log("Contador de valores true: ", contadorFALSE)  
 
+const nombreUsuario = " "
 
+if (Boolean(nombreUsuario) == true){
+    console.log(nombreUsuario)
+}else{
+    console.log("Usuario no identificado")
+}
 
 
 
 
+//EJERCICIO 6
+console.log(" ")
+console.log("EJERCICIO 6:")
 
+let binario = "1010"
+let octal = "17"
+let hexadecimal = "FF"
+let decimal = 255
 
 
+console.log("Binario (", binario, ") a decimal: ",parseFloat(binario, 2))
+//para convertir de binario a decimal o int, usamos parseint o float
+//poniendo primero el valor a convertir, seguido de la "base" que usamos
+//pa converitr, en este caso, la base del binario es 2
 
+console.log("Binario (", binario, ") a decimal: ",parseFloat(binario, 2))
+//
 
+console.log("Binario (", binario, ") a decimal: ",parseFloat(binario, 2))
+//
 
+console.log("Binario (", binario, ") a decimal: ",parseFloat(binario, 2))
+//
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log("Binario (", binario, ") a decimal: ",parseFloat(binario, 2))
 
 
 
